@@ -15,28 +15,23 @@ export default function AdminLoginPage() {
 
     try {
       // 在实际应用中，这里应该调用后端API进行身份验证
-      // const res = await fetch('http://localhost:3001/api/auth/login', {
-      //   method: 'POST',
-      //   headers: {
-      //     'Content-Type': 'application/json',
-      //   },
-      //   body: JSON.stringify({ username, password }),
-      // });
+      const res = await fetch('http://localhost:3001/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password }),
+      });
 
-      // if (!res.ok) {
-      //   throw new Error('登录失败，请检查用户名和密码');
-      // }
-
-      // const data = await res.json();
-      // localStorage.setItem('token', data.token);
-      // localStorage.setItem('user', JSON.stringify(data.user));
-
-      // 模拟登录成功
-      if (username === 'admin' && password === 'admin123') {
-        router.push('/admin/dashboard');
-      } else {
-        setError('登录失败，请检查用户名和密码');
+      if (!res.ok) {
+        throw new Error('登录失败，请检查用户名和密码');
       }
+
+      const data = await res.json();
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+
+      router.push('/admin/dashboard');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : '登录失败，请稍后重试');
     }

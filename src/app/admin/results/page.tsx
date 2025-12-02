@@ -76,13 +76,13 @@ export default function TestResultManagement() {
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">用户名</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">测试名称</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">总得分</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">结果类型</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">测试时间</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">ID</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">用户名</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">测试名称</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">总得分</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">结果类型</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">测试时间</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">操作</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -104,7 +104,7 @@ export default function TestResultManagement() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="text-center py-8 text-gray-500">
+                    <td colSpan={7} className="text-center py-8 text-gray-700">
                       没有找到匹配的测试结果
                     </td>
                   </tr>
@@ -114,7 +114,7 @@ export default function TestResultManagement() {
 
             {totalPages > 1 && (
               <div className="flex justify-between items-center mt-6">
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-700">
                   显示 {startIndex + 1} - {Math.min(endIndex, filteredResults.length)} 条，共 {filteredResults.length} 条结果
                 </p>
                 <div className="flex items-center space-x-1">
@@ -124,7 +124,7 @@ export default function TestResultManagement() {
                       handlePageChange(Math.max(1, currentPage - 1));
                     }}
                     disabled={currentPage === 1}
-                    className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100'}`}
+                    className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
                     上一页
                   </button>
@@ -135,7 +135,7 @@ export default function TestResultManagement() {
                         e.preventDefault();
                         handlePageChange(index + 1);
                       }}
-                      className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === index + 1 ? 'bg-purple-100 text-purple-800' : 'text-gray-600 hover:bg-gray-100'}`}
+                      className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === index + 1 ? 'bg-purple-100 text-purple-800' : 'text-gray-700 hover:bg-gray-100'}`}
                     >
                       {index + 1}
                     </button>
@@ -146,7 +146,7 @@ export default function TestResultManagement() {
                       handlePageChange(Math.min(totalPages, currentPage + 1));
                     }}
                     disabled={currentPage === totalPages}
-                    className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100'}`}
+                    className={`px-3 py-1 rounded-md text-sm font-medium ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-100'}`}
                   >
                     下一页
                   </button>
@@ -161,7 +161,7 @@ export default function TestResultManagement() {
           <div className="bg-white rounded-lg shadow-md p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">总测试次数</p>
+                <p className="text-sm text-gray-700">总测试次数</p>
                 <h3 className="text-2xl font-bold mt-1">{testResults.length}</h3>
               </div>
               <div className="bg-purple-100 p-3 rounded-full">
@@ -173,7 +173,7 @@ export default function TestResultManagement() {
           <div className="bg-white rounded-lg shadow-md p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">参与用户数</p>
+                <p className="text-sm text-gray-700">参与用户数</p>
                 <h3 className="text-2xl font-bold mt-1">{new Set(testResults.map(r => r.userId)).size}</h3>
               </div>
               <div className="bg-blue-100 p-3 rounded-full">
@@ -185,7 +185,7 @@ export default function TestResultManagement() {
           <div className="bg-white rounded-lg shadow-md p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">活跃测试数</p>
+                <p className="text-sm text-gray-700">活跃测试数</p>
                 <h3 className="text-2xl font-bold mt-1">{new Set(testResults.map(r => r.questionnaireId)).size}</h3>
               </div>
               <div className="bg-green-100 p-3 rounded-full">

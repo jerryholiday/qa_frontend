@@ -107,23 +107,23 @@ export default function QuestionnaireManagement() {
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">标题</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">描述</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">分类</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">题目数量</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">创建日期</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">标题</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">描述</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">分类</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">题目数量</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">创建日期</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">操作</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
                 {filteredQuestionnaires.map((questionnaire) => (
                   <tr key={questionnaire.id}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">{questionnaire.title}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 max-w-xs truncate">{questionnaire.description}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{questionnaire.category}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{questionnaire.questionsCount}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{questionnaire.createdAt}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 max-w-xs truncate">{questionnaire.description}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{questionnaire.category}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{questionnaire.questionsCount}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{questionnaire.createdAt}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                       <div className="flex space-x-2">
                         <Link href={`/admin/questionnaires/${questionnaire.id}/questions`}>
                           <button className="bg-transparent hover:bg-gray-100 text-gray-700 font-medium py-1 px-3 rounded transition-colors">

@@ -89,7 +89,7 @@ export default function QuestionManagement() {
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-2xl font-bold text-purple-800">题目管理</h1>
-            <p className="text-gray-600 mt-1">管理问卷的题目和选项</p>
+            <p className="text-gray-700 mt-1">管理问卷的题目和选项</p>
           </div>
           <div className="flex space-x-2">
             <button onClick={() => router.push('/admin/questionnaires')} className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md">
@@ -230,7 +230,7 @@ export default function QuestionManagement() {
             {questions.map((question, index) => (
               <div key={question.id} className="mb-6 p-4 border border-gray-200 rounded-md">
                 <h3 className="font-medium text-lg mb-2">{index + 1}. {question.text}</h3>
-                <p className="text-sm text-gray-500 mb-3">
+                <p className="text-sm text-gray-700 mb-3">
                   {question.type === 'single' ? '单选题' : 
                    question.type === 'multiple' ? '多选题' : '文本题'}
                 </p>
