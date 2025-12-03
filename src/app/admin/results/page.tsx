@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 // 定义测试结果接口
 interface TestResult {
@@ -14,16 +14,25 @@ interface TestResult {
 }
 
 export default function TestResultManagement() {
-  const [testResults, setTestResults] = useState<TestResult[]>([
-    { id: '1', userId: '1', username: '张三', questionnaireId: '1', questionnaireTitle: 'MBTI性格测试', totalScore: 85, resultType: 'INTJ', createdAt: '2023-10-15 14:30:00' },
-    { id: '2', userId: '2', username: '李四', questionnaireId: '1', questionnaireTitle: 'MBTI性格测试', totalScore: 72, resultType: 'ESFP', createdAt: '2023-10-15 15:45:00' },
-    { id: '3', userId: '3', username: '王五', questionnaireId: '2', questionnaireTitle: '职业兴趣测试', totalScore: 90, resultType: '研究型', createdAt: '2023-10-16 09:15:00' },
-    { id: '4', userId: '4', username: '赵六', questionnaireId: '3', questionnaireTitle: '情绪管理测试', totalScore: 68, resultType: '中等', createdAt: '2023-10-16 10:30:00' },
-    { id: '5', userId: '5', username: '孙七', questionnaireId: '1', questionnaireTitle: 'MBTI性格测试', totalScore: 78, resultType: 'INFP', createdAt: '2023-10-16 11:45:00' },
-    { id: '6', userId: '6', username: '周八', questionnaireId: '2', questionnaireTitle: '职业兴趣测试', totalScore: 82, resultType: '艺术型', createdAt: '2023-10-17 13:00:00' },
-    { id: '7', userId: '7', username: '吴九', questionnaireId: '3', questionnaireTitle: '情绪管理测试', totalScore: 75, resultType: '良好', createdAt: '2023-10-17 14:15:00' },
-    { id: '8', userId: '8', username: '郑十', questionnaireId: '1', questionnaireTitle: 'MBTI性格测试', totalScore: 92, resultType: 'ENTJ', createdAt: '2023-10-18 09:30:00' },
-  ]);
+  // 从后端API获取真实测试结果数据
+  const [testResults, setTestResults] = useState<TestResult[]>([]);
+
+  useEffect(() => {
+    const fetchTestResults = async () => {
+      try {
+        const res = await fetch('http://localhost:3001/api/test-results');
+        if (!res.ok) {
+          throw new Error('Failed to fetch test results');
+        }
+        const data = await res.json();
+        setTestResults(data);
+      } catch (error) {
+        console.error('Error fetching test results:', error);
+      }
+    };
+
+    fetchTestResults();
+  }, []);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);

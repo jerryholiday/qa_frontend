@@ -4,20 +4,23 @@ import { useRouter } from 'next/navigation';
 
 // 定义测试和问题类型
 interface Option {
-  id: number;
+  _id?: string;
+  id?: number;
   text: string;
   value: number;
 }
 
 interface Question {
-  id: number;
+  _id?: string;
+  id?: number;
   text: string;
   type: 'radio' | 'checkbox';
   options: Option[];
 }
 
 export interface Test {
-  id: number;
+  _id: string;
+  id?: number;
   title: string;
   description: string;
   questions: Question[];
@@ -29,7 +32,7 @@ const TestDetailContent = ({ test }: { test: Test }) => {
   // 开始测试的处理函数
   const handleStartTest = () => {
     // 跳转到测试答题页面
-    router.push(`/tests/${test.id}/take`);
+    router.push(`/tests/${test._id}/take`);
   };
 
   return (

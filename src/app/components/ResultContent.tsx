@@ -3,7 +3,8 @@ import Link from 'next/link';
 
 // 定义测试结果类型
 export interface TestResult {
-  id: number;
+  _id: string;
+  id?: number;
   testTitle: string;
   totalScore: number;
   resultText: string;
@@ -85,7 +86,7 @@ export default function ResultContent({ result }: { result: TestResult }) {
               <Link href="/tests" className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-8 rounded-full text-lg transition-colors shadow-md">
                 查看其他测试
               </Link>
-              <Link href={`/tests/${Math.floor(Math.random() * 3) + 1}`} className="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-8 rounded-full text-lg transition-colors shadow-md">
+              <Link href="/tests" className="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-8 rounded-full text-lg transition-colors shadow-md">
                 再测一次
               </Link>
             </div>

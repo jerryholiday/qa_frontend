@@ -1,87 +1,180 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
 // 定义选项接口
 interface Option {
-  id: string;
+  _id: string;
   text: string;
   score: number;
 }
 
 // 定义题目接口
 interface Question {
-  id: string;
+  _id: string;
   text: string;
   type: 'single' | 'multiple' | 'text';
   options: Option[];
 }
 
 export default function QuestionManagement() {
-  const params = useParams();
+  const { id } = useParams();
   const router = useRouter();
-  const questionnaireId = params.id as string;
-
-  // 模拟题目数据
-  const [questions, setQuestions] = useState<Question[]>([
-    {
-      id: '1',
-      text: '你更倾向于哪种社交方式？',
-      type: 'single',
-      options: [
-        { id: '1', text: '喜欢独自活动，享受安静', score: 1 },
-        { id: '2', text: '喜欢与少数亲密朋友交流', score: 2 },
-        { id: '3', text: '喜欢参加社交聚会，结识新朋友', score: 3 },
-      ],
-    },
-    {
-      id: '2',
-      text: '在做决策时，你更依赖于：',
-      type: 'single',
-      options: [
-        { id: '1', text: '逻辑分析和客观事实', score: 1 },
-        { id: '2', text: '个人价值观和情感因素', score: 2 },
-      ],
-    },
-    {
-      id: '3',
-      text: '描述一下你的理想工作环境：',
-      type: 'text',
-      options: [],
-    },
-  ]);
-
-  const [showAddQuestion, setShowAddQuestion] = useState(false);
-  const [newQuestion, setNewQuestion] = useState<Omit<Question, 'id'>>({ 
-    text: '', 
-    type: 'single', 
-    options: [{ id: '1', text: '', score: 0 }] 
+  
+  // 所有React Hooks必须放在组件顶部，不能条件调用
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [mockQuestions, setMockQuestions] = useState<Question[]>([]);
+  const [newQuestion, setNewQuestion] = useState<Omit<Question, '_id'>>({
+    text: '',
+    type: 'single',
+    options: [{ _id: '1', text: '', score: 0 }]
   });
+  const [showAddQuestion, setShowAddQuestion] = useState(false);
+
+  // 从API获取题目数据
+  useEffect(() => {
+    if (!id) return;
+    
+    const fetchQuestions = async () => {
+      try {
+        const response = await fetch(`http://localhost:3001/api/questions?questionnaireId=${id}`);
+        if (response.ok) {
+          const data = await response.json();
+          setQuestions(data);
+          // 只有当API返回空数据时才使用模拟数据
+          if (data.length === 0) {
+            setMockQuestions([
+              {
+                _id: '1',
+                text: '你更倾向于哪种社交方式？',
+                type: 'single',
+                options: [
+                  { _id: '1', text: '喜欢独自活动，享受安静', score: 1 },
+                  { _id: '2', text: '喜欢与少数亲密朋友交流', score: 2 },
+                  { _id: '3', text: '喜欢参加社交聚会，结识新朋友', score: 3 },
+                ],
+              },
+              {
+                _id: '2',
+                text: '在做决策时，你更依赖于：',
+                type: 'single',
+                options: [
+                  { _id: '1', text: '逻辑分析和客观事实', score: 1 },
+                  { _id: '2', text: '个人价值观和情感因素', score: 2 },
+                ],
+              },
+              {
+                _id: '3',
+                text: '描述一下你的理想工作环境：',
+                type: 'text',
+                options: [],
+              },
+            ]);
+          }
+        } else {
+          // API请求失败时使用模拟数据
+          setMockQuestions([
+            {
+              _id: '1',
+              text: '你更倾向于哪种社交方式？',
+              type: 'single',
+              options: [
+                { _id: '1', text: '喜欢独自活动，享受安静', score: 1 },
+                { _id: '2', text: '喜欢与少数亲密朋友交流', score: 2 },
+                { _id: '3', text: '喜欢参加社交聚会，结识新朋友', score: 3 },
+              ],
+            },
+            {
+              _id: '2',
+              text: '在做决策时，你更依赖于：',
+              type: 'single',
+              options: [
+                { _id: '1', text: '逻辑分析和客观事实', score: 1 },
+                { _id: '2', text: '个人价值观和情感因素', score: 2 },
+              ],
+            },
+            {
+              _id: '3',
+              text: '描述一下你的理想工作环境：',
+              type: 'text',
+              options: [],
+            },
+          ]);
+        }
+      } catch (error) {
+        console.error('Failed to fetch questions:', error);
+        // 网络错误时使用模拟数据
+        setMockQuestions([
+          {
+            _id: '1',
+            text: '你更倾向于哪种社交方式？',
+            type: 'single',
+            options: [
+              { _id: '1', text: '喜欢独自活动，享受安静', score: 1 },
+              { _id: '2', text: '喜欢与少数亲密朋友交流', score: 2 },
+              { _id: '3', text: '喜欢参加社交聚会，结识新朋友', score: 3 },
+            ],
+          },
+          {
+            _id: '2',
+            text: '在做决策时，你更依赖于：',
+            type: 'single',
+            options: [
+              { _id: '1', text: '逻辑分析和客观事实', score: 1 },
+              { _id: '2', text: '个人价值观和情感因素', score: 2 },
+            ],
+          },
+          {
+            _id: '3',
+            text: '描述一下你的理想工作环境：',
+            type: 'text',
+            options: [],
+          },
+        ]);
+      }
+    };
+    
+    fetchQuestions();
+  }, [id]);
 
   // 处理添加新选项
   const handleAddOption = () => {
     setNewQuestion({
       ...newQuestion,
-      options: [...newQuestion.options, { id: (newQuestion.options.length + 1).toString(), text: '', score: 0 }],
+      options: [...newQuestion.options, { _id: (newQuestion.options.length + 1).toString(), text: '', score: 0 }],
     });
   };
 
   // 处理添加新题目
   const handleAddQuestion = (e: React.FormEvent) => {
     e.preventDefault();
-    const question: Question = {
-      id: (questions.length + 1).toString(),
+    // 这里只是本地预览，实际需要调用API添加题目
+    const mockQuestion: Question = {
+      _id: `temp-${Date.now()}`,
       ...newQuestion,
+      options: newQuestion.options.map(opt => ({ ...opt, _id: opt._id }))
     };
-    setQuestions([...questions, question]);
-    setNewQuestion({ text: '', type: 'single', options: [{ id: '1', text: '', score: 0 }] });
+    setMockQuestions([...mockQuestions, mockQuestion]);
+    setNewQuestion({ text: '', type: 'single', options: [{ _id: '1', text: '', score: 0 }] });
     setShowAddQuestion(false);
   };
 
   // 处理删除题目
-  const handleDeleteQuestion = (id: string) => {
-    setQuestions(questions.filter(q => q.id !== id));
+  const handleDeleteQuestion = (questionId: string) => {
+    setMockQuestions(mockQuestions.filter(q => q._id !== questionId));
   };
+
+  // 显示加载状态
+  if ((questions.length === 0 && mockQuestions.length === 0)) {
+    return (
+      <div className="min-h-screen bg-gray-50 font-sans p-4 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">加载题目数据中...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans p-4">
@@ -124,7 +217,7 @@ export default function QuestionManagement() {
                       onChange={(e) => setNewQuestion({ 
                         ...newQuestion, 
                         type: e.target.value as 'single' | 'multiple' | 'text',
-                        options: e.target.value === 'text' ? [] : [{ id: '1', text: '', score: 0 }]
+                        options: e.target.value === 'text' ? [] : [{ _id: '1', text: '', score: 0 }]
                       })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
                     >
@@ -138,7 +231,7 @@ export default function QuestionManagement() {
                     <div>
                       <h3 className="text-sm font-medium text-gray-700 mb-2">选项</h3>
                       {newQuestion.options.map((option, index) => (
-                        <div key={option.id} className="flex space-x-2 mb-2">
+                        <div key={option._id} className="flex space-x-2 mb-2">
                           <input
                             placeholder={`选项 ${index + 1}`}
                             value={option.text}
@@ -197,8 +290,8 @@ export default function QuestionManagement() {
               </tr>
             </thead>
             <tbody>
-              {questions.map((question) => (
-                <tr key={question.id} className="border-b">
+              {(mockQuestions.length > 0 ? mockQuestions : questions).map((question) => (
+                <tr key={question._id} className="border-b">
                   <td className="py-2 px-4 font-medium">{question.text}</td>
                   <td className="py-2 px-4">
                     {question.type === 'single' ? '单选题' : 
@@ -212,7 +305,7 @@ export default function QuestionManagement() {
                       </button>
                       <button
                         className="p-1 text-red-500 hover:bg-gray-100 rounded"
-                        onClick={() => handleDeleteQuestion(question.id)}
+                        onClick={() => handleDeleteQuestion(question._id)}
                       >
                         🗑️
                       </button>
@@ -227,8 +320,8 @@ export default function QuestionManagement() {
         {/* 题目预览 */}
         <div className="bg-white rounded-lg shadow p-4 mt-8">
           <h2 className="text-xl font-bold mb-4">题目预览</h2>
-            {questions.map((question, index) => (
-              <div key={question.id} className="mb-6 p-4 border border-gray-200 rounded-md">
+            {(mockQuestions.length > 0 ? mockQuestions : questions).map((question, index) => (
+              <div key={question._id} className="mb-6 p-4 border border-gray-200 rounded-md">
                 <h3 className="font-medium text-lg mb-2">{index + 1}. {question.text}</h3>
                 <p className="text-sm text-gray-700 mb-3">
                   {question.type === 'single' ? '单选题' : 
@@ -237,7 +330,7 @@ export default function QuestionManagement() {
                 {question.type !== 'text' && (
                   <ul className="list-disc pl-6">
                     {question.options.map((option) => (
-                      <li key={option.id} className="mb-1">
+                      <li key={option._id} className="mb-1">
                         {option.text} (分数: {option.score})
                       </li>
                     ))}

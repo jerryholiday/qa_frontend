@@ -1,6 +1,38 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
-export default function Home() {
+// 定义分类类型
+interface Category {
+  _id: string;
+  name: string;
+  description: string;
+}
+
+// 定义测试类型
+interface Test {
+  _id: string;
+  title: string;
+  description: string;
+  category: {
+    _id: string;
+    name: string;
+  };
+  totalQuestions: number;
+}
+
+export default async function Home() {
+  // 从后端API获取分类和测试数据
+  const categoriesRes = await fetch('http://localhost:3001/api/categories');
+  const testsRes = await fetch('http://localhost:3001/api/questionnaires');
+  
+  if (!categoriesRes.ok || !testsRes.ok) notFound();
+  
+  const categories: Category[] = await categoriesRes.json();
+  const tests: Test[] = await testsRes.json();
+
+  // 获取前3个测试作为热门测试
+  const popularTests = tests.slice(0, 3);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white font-sans">
       <header className="bg-white shadow-sm">
@@ -42,38 +74,56 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="text-center">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-8">热门测试</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Link href="/tests/1" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-r from-purple-400 to-purple-600 h-32 flex items-center justify-center">
-                <h4 className="text-white text-xl font-bold">MBTI性格测试</h4>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-600">了解你的MBTI性格类型，探索职业发展方向</p>
-                <p className="text-purple-600 font-medium mt-4">开始测试</p>
-              </div>
-            </Link>
-            <Link href="/tests/2" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-r from-pink-400 to-pink-600 h-32 flex items-center justify-center">
-                <h4 className="text-white text-xl font-bold">大五人格测试</h4>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-600">从五个维度评估你的人格特质</p>
-                <p className="text-pink-600 font-medium mt-4">开始测试</p>
-              </div>
-            </Link>
-            <Link href="/tests/3" className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-r from-blue-400 to-blue-600 h-32 flex items-center justify-center">
-                <h4 className="text-white text-xl font-bold">职业性格测试</h4>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-600">找到最适合你的职业方向</p>
-                <p className="text-blue-600 font-medium mt-4">开始测试</p>
-              </div>
-            </Link>
+        {/* 分类展示 */}
+        {categories.length > 0 && (
+          <div className="mb-16">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-8 text-center">测试分类</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {categories.map((category) => {
+                // 获取该分类下的测试
+                const categoryTests = tests.filter(test => test.category._id === category._id);
+                return (
+                  <div key={category._id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="bg-gradient-to-r from-purple-400 to-purple-600 h-24 flex items-center justify-center">
+                      <h4 className="text-white text-xl font-bold">{category.name}</h4>
+                    </div>
+                    <div className="p-6">
+                      <p className="text-gray-600 mb-4">{category.description}</p>
+                      <p className="text-purple-600 font-medium mb-4">包含 {categoryTests.length} 个测试</p>
+                      <Link href={`/tests?category=${category._id}`} className="text-sm text-purple-800 hover:underline">
+                        查看该分类下的测试
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* 热门测试 */}
+        {popularTests.length > 0 && (
+          <div className="text-center">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-8">热门测试</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {popularTests.map((test) => (
+                <Link 
+                  key={test._id} 
+                  href={`/tests/${test._id}`} 
+                  className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
+                >
+                  <div className="bg-gradient-to-r from-purple-400 to-purple-600 h-32 flex items-center justify-center">
+                    <h4 className="text-white text-xl font-bold">{test.title}</h4>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-gray-600">{test.description}</p>
+                    <p className="text-purple-600 font-medium mt-4">{test.totalQuestions} 道题目</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="text-center mt-16">
           <Link href="/tests" className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-8 rounded-full text-lg transition-colors">

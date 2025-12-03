@@ -5,27 +5,30 @@ import Link from 'next/link';
 
 // 定义测试和问题类型
 interface Option {
-  id: number;
+  _id?: string;
+  id?: number;
   text: string;
   value: number;
 }
 
 interface Question {
-  id: number;
+  _id?: string;
+  id?: number;
   text: string;
   type: 'radio' | 'checkbox';
   options: Option[];
 }
 
 export interface Test {
-  id: number;
+  _id: string;
+  id?: number;
   title: string;
   questions: Question[];
 }
 
 interface Answer {
-  questionId: number;
-  optionIds: number[];
+  questionId: string | number;
+  optionIds: Array<string | number>;
 }
 
 const TestTakeContent = ({ test }: { test: Test }) => {
@@ -36,22 +39,33 @@ const TestTakeContent = ({ test }: { test: Test }) => {
 
   const currentQuestion = test.questions[currentQuestionIndex];
 
+  // 获取问题ID（确保有值）
+  const getQuestionId = (question: Question): string | number => {
+    return (question._id || question.id) as string | number;
+  };
+
+  // 获取选项ID（确保有值）
+  const getOptionId = (option: Option): string | number => {
+    return (option._id || option.id) as string | number;
+  };
+
   // 保存答案
-  const saveAnswer = (optionId: number) => {
-    const existingAnswerIndex = answers.findIndex(a => a.questionId === currentQuestion.id);
+  const saveAnswer = (optionId: string | number) => {
+    const questionId = getQuestionId(currentQuestion);
+    const existingAnswerIndex = answers.findIndex(a => a.questionId === questionId);
     let newAnswers;
 
     if (existingAnswerIndex >= 0) {
       // 更新现有答案
       newAnswers = [...answers];
       newAnswers[existingAnswerIndex] = {
-        questionId: currentQuestion.id,
+        questionId: questionId,
         optionIds: [optionId]
       };
     } else {
       // 添加新答案
       newAnswers = [...answers, {
-        questionId: currentQuestion.id,
+        questionId: questionId,
         optionIds: [optionId]
       }];
     }
@@ -61,7 +75,8 @@ const TestTakeContent = ({ test }: { test: Test }) => {
 
   // 获取当前问题的选中答案
   const getSelectedOptionId = () => {
-    const answer = answers.find(a => a.questionId === currentQuestion.id);
+    const questionId = getQuestionId(currentQuestion);
+    const answer = answers.find(a => a.questionId === questionId);
     return answer ? answer.optionIds[0] : null;
   };
 
@@ -85,9 +100,9 @@ const TestTakeContent = ({ test }: { test: Test }) => {
     
     // 计算得分
     const totalScore = answers.reduce((sum, answer) => {
-      const question = test.questions.find(q => q.id === answer.questionId);
+      const question = test.questions.find(q => getQuestionId(q) === answer.questionId);
       if (question && answer.optionIds.length > 0) {
-        const option = question.options.find(o => o.id === answer.optionIds[0]);
+        const option = question.options.find(o => getOptionId(o) === answer.optionIds[0]);
         if (option) {
           return sum + option.value;
         }
@@ -99,7 +114,7 @@ const TestTakeContent = ({ test }: { test: Test }) => {
     setTimeout(() => {
       setIsSubmitting(false);
       // 跳转到结果页面，传递测试ID和得分
-      router.push(`/results/${test.id}?score=${totalScore}`);
+      router.push(`/results/${test._id}?score=${totalScore}`);
     }, 1500);
   };
 
@@ -148,22 +163,25 @@ const TestTakeContent = ({ test }: { test: Test }) => {
             <h2 className="text-2xl font-bold text-gray-900 mb-8">{currentQuestion.text}</h2>
 
             <div className="space-y-4">
-              {currentQuestion.options.map(option => (
-                <label 
-                  key={option.id}
-                  className="flex items-center p-4 border rounded-lg cursor-pointer transition-colors hover:bg-purple-50"
-                >
-                  <input
-                    type={currentQuestion.type}
-                    name={`question-${currentQuestion.id}`}
-                    value={option.id}
-                    checked={getSelectedOptionId() === option.id}
-                    onChange={() => saveAnswer(option.id)}
-                    className="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
-                  />
-                  <span className="ml-3 text-lg text-gray-700">{option.text}</span>
-                </label>
-              ))}
+              {currentQuestion.options.map(option => {
+                const optionId = getOptionId(option);
+                return (
+                  <label 
+                    key={optionId}
+                    className="flex items-center p-4 border rounded-lg cursor-pointer transition-colors hover:bg-purple-50"
+                  >
+                    <input
+                      type={currentQuestion.type}
+                      name={`question-${getQuestionId(currentQuestion)}`}
+                      value={optionId}
+                      checked={getSelectedOptionId() === optionId}
+                      onChange={() => saveAnswer(optionId)}
+                      className="w-5 h-5 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"
+                    />
+                    <span className="ml-3 text-lg text-gray-700">{option.text}</span>
+                  </label>
+                );
+              })}
             </div>
           </div>
 

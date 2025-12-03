@@ -3,19 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { PieChart, Pie, Cell, Legend } from 'recharts';
-import { ArrowRight, Users, FileText, CheckCircle2, Clock } from 'lucide-react';
-
-// 饼图数据（示例）
-const pieData = [
-  { name: '类别A', value: 35 },
-  { name: '类别B', value: 25 },
-  { name: '类别C', value: 20 },
-  { name: '类别D', value: 20 },
-];
-
-// 饼图颜色
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+import { Users, FileText, CheckCircle2, Clock } from 'lucide-react';
 
 export default function AdminDashboard() {
   // 状态管理
@@ -83,53 +71,19 @@ export default function AdminDashboard() {
 
         {/* 统计卡片 */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow-md p-6">
+          {testStatistics.map((stat, index) => (
+            <div key={index} className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-700">总测试数量</p>
-                  <h3 className="text-2xl font-bold mt-1">4</h3>
+                  <p className="text-sm text-gray-700">{stat.name}</p>
+                  <h3 className="text-2xl font-bold mt-1">{stat.value}</h3>
                 </div>
-                <div className="bg-purple-100 p-3 rounded-full">
-                  <span className="text-purple-600 font-bold">📋</span>
-                </div>
-              </div>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-700">总测试次数</p>
-                  <h3 className="text-2xl font-bold mt-1">452</h3>
-                </div>
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <span className="text-blue-600 font-bold">📊</span>
+                <div className={`${stat.color.split(' ')[0]} p-3 rounded-full`}>
+                  {stat.icon}
                 </div>
               </div>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-700">总题目数量</p>
-                  <h3 className="text-2xl font-bold mt-1">120</h3>
-                </div>
-                <div className="bg-green-100 p-3 rounded-full">
-                  <span className="text-green-600 font-bold">📝</span>
-                </div>
-              </div>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-700">今日测试人数</p>
-                  <h3 className="text-2xl font-bold mt-1">12</h3>
-                </div>
-                <div className="bg-pink-100 p-3 rounded-full">
-                  <span className="text-pink-600 font-bold">👥</span>
-                </div>
-              </div>
-          </div>
+            </div>
+          ))}
         </div>
 
         {/* 图表区域 */}
